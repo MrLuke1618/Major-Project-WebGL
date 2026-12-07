@@ -1,127 +1,494 @@
 <!DOCTYPE html>
-<html lang="en-us">
+<html lang="en-us" class="dark">
   <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | A Comparative Study of Narrative Engagement In Two Filmic Approaches to Realist Family Drama The Sailboat (2025) Traditional Long Takes VS Cinematic Virtual Reality</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Major Project WebGL · The Sailboat (2025) | MrLuke1618 Ecosystem</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico" />
+    <style>
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100vw;
+        height: 100dvh;
+        overflow: hidden;
+        background: #05070B;
+        color: #F8FAFC;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        user-select: none;
+      }
+      .hud-shell {
+        display: flex;
+        flex-direction: column;
+        width: 100vw;
+        height: 100dvh;
+        overflow: hidden;
+        background: #05070B;
+      }
+      .hud-header {
+        min-height: 52px;
+        flex-shrink: 0;
+        border-bottom: 1px solid #1E293B;
+        background: #090D16;
+        padding: 6px 14px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .hud-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .hud-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 9999px;
+        padding: 4px 10px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: rgba(45, 212, 191, 0.14);
+        color: #2DD4BF;
+        border: 1px solid rgba(45, 212, 191, 0.35);
+        flex-shrink: 0;
+      }
+      .hud-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 9999px;
+        background: #2DD4BF;
+        animation: hudPulse 1.6s infinite ease-in-out;
+      }
+      .hud-title {
+        font-size: 15px;
+        font-weight: 800;
+        color: #FFFFFF;
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .hud-watermark {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        color: #64748B;
+        margin-left: 6px;
+        white-space: nowrap;
+      }
+      @media (max-width: 1100px) {
+        .hud-watermark { display: none; }
+      }
+      .hud-nav {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        border-radius: 12px;
+        border: 1px solid #1E293B;
+        background: #05070B;
+        padding: 3px;
+      }
+      .hud-btn {
+        appearance: none;
+        border: 1px solid #1E293B;
+        background: #05070B;
+        color: #CBD5E1;
+        border-radius: 8px;
+        padding: 6px 10px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.15s ease;
+      }
+      .hud-btn:hover {
+        color: #FFFFFF;
+        border-color: rgba(45, 212, 191, 0.6);
+        transform: translateY(-1px);
+      }
+      .hud-btn.active {
+        background: rgba(45, 212, 191, 0.2);
+        color: #2DD4BF;
+        border-color: rgba(45, 212, 191, 0.55);
+      }
+      .hud-stage-wrap {
+        flex: 1;
+        min-height: 0;
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+      }
+      .unity-stage-box {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        border: 1px solid #1E293B;
+        background: radial-gradient(circle at 50% 45%, #0D1526 0%, #05070B 75%);
+        overflow: hidden;
+      }
+      #unity-canvas {
+        aspect-ratio: 16 / 9;
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        display: block;
+        background: #05070B;
+      }
+      .unity-loader-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: rgba(5, 7, 11, 0.92);
+        z-index: 10;
+        padding: 20px;
+        text-align: center;
+      }
+      .unity-loader-card {
+        width: 100%;
+        max-width: 440px;
+        border-radius: 14px;
+        border: 1px solid #1E293B;
+        background: #090D16;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .progress-track {
+        width: 100%;
+        height: 8px;
+        border-radius: 9999px;
+        background: #05070B;
+        border: 1px solid #1E293B;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #14B8A6, #2DD4BF);
+        transition: width 0.2s ease;
+      }
+      .hud-guide-bar {
+        min-height: 52px;
+        flex-shrink: 0;
+        border-top: 1px solid #1E293B;
+        background: #090D16;
+        padding: 8px 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .hud-guide-pill {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 3px 9px;
+        border-radius: 9999px;
+        border: 1px solid rgba(45, 212, 191, 0.4);
+        background: rgba(45, 212, 191, 0.12);
+        color: #2DD4BF;
+        flex-shrink: 0;
+      }
+      .hud-guide-text {
+        font-size: 14px;
+        font-weight: 500;
+        color: #F8FAFC;
+        margin: 0;
+        line-height: 1.35;
+        flex: 1;
+        min-width: 0;
+      }
+      .hud-guide-key {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 6px;
+        border: 1px solid #334155;
+        background: #05070B;
+        color: #CBD5E1;
+        flex-shrink: 0;
+      }
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: rgba(5, 7, 11, 0.82);
+        backdrop-filter: blur(6px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .modal-backdrop.open {
+        display: flex;
+      }
+      .modal-card {
+        width: 100%;
+        max-width: 560px;
+        border-radius: 16px;
+        border: 1px solid #1E293B;
+        background: #090D16;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      @keyframes hudPulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(0.85); }
+      }
+    </style>
   </head>
   <body>
-    <div id="unity-container" class="unity-desktop">
-      <canvas id="unity-canvas" width=1280 height=720 tabindex="-1"></canvas>
-      <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
-        <div id="unity-progress-bar-empty">
-          <div id="unity-progress-bar-full"></div>
+    <div class="hud-shell">
+      <header class="hud-header">
+        <div class="hud-brand">
+          <span class="hud-badge">
+            <span class="hud-dot"></span>
+            <span>CREATOR LAB</span>
+          </span>
+          <h1 class="hud-title">Major Project WebGL · The Sailboat</h1>
+          <span class="hud-watermark" id="hud-watermark">2025-2026 Developed by MrLuke1618.</span>
+        </div>
+
+        <nav class="hud-nav">
+          <button
+            type="button"
+            id="btn-build-standard"
+            class="hud-btn active"
+            data-guide="Load the standard Unity WebGL build comparing Traditional Long Takes and VR framing."
+          >
+            Standard WebGL
+          </button>
+          <button
+            type="button"
+            id="btn-build-vr360"
+            class="hud-btn"
+            data-guide="Switch to the Linear 360 Cinematic VR WebGL build for immersive 360-degree playback."
+          >
+            Linear 360 VR
+          </button>
+          <button
+            type="button"
+            id="btn-study-brief"
+            class="hud-btn"
+            data-guide="Read the research summary and controls for The Sailboat (2025) interactive cinema study."
+          >
+            Study Brief
+          </button>
+        </nav>
+
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button
+            type="button"
+            id="btn-fullscreen"
+            class="hud-btn"
+            data-guide="Expand the Unity WebGL cinema stage to fill your entire screen."
+            data-guide-key="[F11]"
+          >
+            Fullscreen
+          </button>
+        </div>
+      </header>
+
+      <main class="hud-stage-wrap">
+        <div class="unity-stage-box" data-guide="Interactive Unity WebGL cinema stage. Click inside to interact with camera controls.">
+          <canvas id="unity-canvas" width="1280" height="720" tabindex="-1"></canvas>
+          <div id="unity-loading-overlay" class="unity-loader-overlay">
+            <div class="unity-loader-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span class="hud-badge"><span class="hud-dot"></span><span>WEBGL ENGINE</span></span>
+                <span id="unity-progress-pct" style="font-family:ui-monospace,monospace;font-size:12px;font-weight:700;color:#2DD4BF;">0%</span>
+              </div>
+              <div style="text-align:left;">
+                <div style="font-size:16px;font-weight:800;color:#FFFFFF;">The Sailboat (2025) · Interactive Cinema</div>
+                <div id="unity-loader-subtitle" style="font-size:12px;color:#94A3B8;margin-top:4px;">
+                  Streaming Unity WebGL runtime &amp; scene assets...
+                </div>
+              </div>
+              <div class="progress-track">
+                <div id="unity-progress-fill" class="progress-fill"></div>
+              </div>
+            </div>
+          </div>
+          <div id="unity-warning" style="position:absolute;top:12px;left:12px;right:12px;z-index:20;"></div>
+        </div>
+      </main>
+
+      <footer class="hud-guide-bar" role="status" aria-live="polite">
+        <span class="hud-guide-pill">Guide</span>
+        <p id="hud-guide-text" class="hud-guide-text">
+          Hover any button or stage control to preview what it does. Use Standard WebGL or Linear 360 VR to compare both filmic approaches.
+        </p>
+        <span id="hud-guide-key" class="hud-guide-key" style="display:none;"></span>
+      </footer>
+    </div>
+
+    <div id="study-brief-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="brief-title">
+      <div class="modal-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <span class="hud-badge"><span class="hud-dot"></span><span>RESEARCH BRIEF · 2025</span></span>
+          <button type="button" id="btn-close-brief" class="hud-btn" data-guide="Close the Study Brief modal and return to the WebGL player.">
+            Close
+          </button>
+        </div>
+        <h2 id="brief-title" style="margin:0;font-size:18px;font-weight:800;color:#FFFFFF;">
+          The Sailboat (2025): Traditional Long Takes vs. Cinematic Virtual Reality
+        </h2>
+        <p style="margin:0;font-size:13px;line-height:1.55;color:#CBD5E1;">
+          An interactive WebGL film study comparing how classical fixed-frame long takes and free-look 360° cinematic virtual reality shape narrative engagement in realist family drama.
+        </p>
+        <div style="border-radius:10px;border:1px solid #1E293B;background:#05070B;padding:12px;font-size:12px;color:#94A3B8;line-height:1.5;">
+          <strong style="color:#2DD4BF;">Controls:</strong> Click inside the 16:9 stage to focus, use mouse drag / look controls in 360 VR mode, and press <strong>[F11]</strong> for fullscreen or <strong>[F10]</strong> to exit back to the Portfolio.
         </div>
       </div>
-      <div id="unity-warning"> </div>
-      <div id="unity-footer">
-        <div id="unity-logo-title-footer"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">A Comparative Study of Narrative Engagement In Two Filmic Approaches to Realist Family Drama The Sailboat (2025) Traditional Long Takes VS Cinematic Virtual Reality</div>
-      </div>
     </div>
+
     <script>
-      var canvas = document.querySelector("#unity-canvas");
+      (function () {
+        var year = new Date().getFullYear();
+        var wm = document.getElementById("hud-watermark");
+        if (wm) wm.textContent = "2025-" + year + " Developed by MrLuke1618.";
 
-      // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
-      // way that non-critical warnings and error messages are presented to the
-      // user.
-      function unityShowBanner(msg, type) {
-        var warningBanner = document.querySelector("#unity-warning");
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+        var defaultGuide = "Hover any button or stage control to preview what it does. Use Standard WebGL or Linear 360 VR to compare both filmic approaches.";
+        var guideTextEl = document.getElementById("hud-guide-text");
+        var guideKeyEl = document.getElementById("hud-guide-key");
+
+        function setGuide(text, key) {
+          if (guideTextEl) guideTextEl.textContent = text || defaultGuide;
+          if (guideKeyEl) {
+            if (key) {
+              guideKeyEl.textContent = key;
+              guideKeyEl.style.display = "inline-block";
+            } else {
+              guideKeyEl.style.display = "none";
+            }
+          }
         }
-        var div = document.createElement('div');
-        div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
-        else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
+
+        document.addEventListener("pointerover", function (e) {
+          var el = e.target && e.target.closest ? e.target.closest("[data-guide]") : null;
+          if (el) setGuide(el.getAttribute("data-guide"), el.getAttribute("data-guide-key"));
+        });
+        document.addEventListener("pointerout", function (e) {
+          var related = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest("[data-guide]") : null;
+          if (!related) setGuide(defaultGuide, null);
+        });
+
+        // Portfolio [F10] exit bridge
+        window.addEventListener("keydown", function (e) {
+          if (e.key === "F10" && window.parent !== window) {
+            e.preventDefault();
+            e.stopPropagation();
+            window.parent.postMessage({ type: "PORTFOLIO_EXIT_GAME" }, "*");
+          }
+        }, true);
+
+        var params = new URLSearchParams(window.location.search);
+        var mode = params.get("mode") === "vr360" ? "vr360" : "standard";
+        var btnStd = document.getElementById("btn-build-standard");
+        var btnVr = document.getElementById("btn-build-vr360");
+        if (mode === "vr360") {
+          btnStd.classList.remove("active");
+          btnVr.classList.add("active");
         }
-        updateBannerVisibility();
-      }
+        btnStd.onclick = function () {
+          if (mode !== "standard") window.location.search = "?mode=standard";
+        };
+        btnVr.onclick = function () {
+          if (mode !== "vr360") window.location.search = "?mode=vr360";
+        };
 
-      var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/WebGL.loader.js";
-      var config = {
-        arguments: [],
-        dataUrl: buildUrl + "/WebGL.data",
-        frameworkUrl: buildUrl + "/WebGL.framework.js",
-        codeUrl: buildUrl + "/WebGL.wasm",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "Luke1618",
-        productName: "A Comparative Study of Narrative Engagement In Two Filmic Approaches to Realist Family Drama The Sailboat (2025) Traditional Long Takes VS Cinematic Virtual Reality",
-        productVersion: "1.0",
-        showBanner: unityShowBanner,
-      };
+        var modal = document.getElementById("study-brief-modal");
+        document.getElementById("btn-study-brief").onclick = function () { modal.classList.add("open"); };
+        document.getElementById("btn-close-brief").onclick = function () { modal.classList.remove("open"); };
+        modal.onclick = function (e) { if (e.target === modal) modal.classList.remove("open"); };
 
-      // By default, Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
+        var unityInstanceRef = null;
+        document.getElementById("btn-fullscreen").onclick = function () {
+          if (unityInstanceRef) {
+            unityInstanceRef.SetFullscreen(1);
+          } else if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(function () {});
+          } else {
+            document.exitFullscreen && document.exitFullscreen().catch(function () {});
+          }
+        };
 
-      // If you would like all file writes inside Unity Application.persistentDataPath
-      // directory to automatically persist so that the contents are remembered when
-      // the user revisits the site the next time, uncomment the following line:
-      // config.autoSyncPersistentDataPath = true;
-      // This autosyncing is currently not the default behavior to avoid regressing
-      // existing user projects that might rely on the earlier manual
-      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
-      // expected to change.
+        function unityShowBanner(msg, type) {
+          var warningBanner = document.querySelector("#unity-warning");
+          var div = document.createElement("div");
+          div.innerHTML = msg;
+          div.style.cssText = "padding:8px 12px;border-radius:8px;font-size:12px;margin-bottom:6px;background:" + (type === "error" ? "#7F1D1D;color:#FECACA" : "#78350F;color:#FDE68A");
+          warningBanner.appendChild(div);
+          if (type !== "error") {
+            setTimeout(function () {
+              if (div.parentNode) div.parentNode.removeChild(div);
+            }, 5000);
+          }
+        }
 
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        // Mobile device style: fill the whole browser client area with the game canvas:
+        var prefix = mode === "vr360" ? "Build/WebGL_Version3_Linear360" : "Build/WebGL";
+        var loaderUrl = prefix + ".loader.js";
+        var config = {
+          arguments: [],
+          dataUrl: prefix + ".data",
+          frameworkUrl: prefix + ".framework.js",
+          codeUrl: prefix + ".wasm",
+          streamingAssetsUrl: "StreamingAssets",
+          companyName: "MrLuke1618",
+          productName: "The Sailboat (2025) Interactive Cinema",
+          productVersion: "2.0",
+          showBanner: unityShowBanner
+        };
 
-        var meta = document.createElement('meta');
-        meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
-        document.getElementsByTagName('head')[0].appendChild(meta);
-        document.querySelector("#unity-container").className = "unity-mobile";
-        canvas.className = "unity-mobile";
+        var canvas = document.querySelector("#unity-canvas");
+        var overlay = document.getElementById("unity-loading-overlay");
+        var fill = document.getElementById("unity-progress-fill");
+        var pct = document.getElementById("unity-progress-pct");
 
-        // To lower canvas resolution on mobile devices to gain some
-        // performance, uncomment the following line:
-        // config.devicePixelRatio = 1;
-
-
-      } else {
-        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "1280px";
-        canvas.style.height = "720px";
-      }
-
-      document.querySelector("#unity-loading-bar").style.display = "block";
-
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
-        createUnityInstance(canvas, config, (progress) => {
-          document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
-              }).then((unityInstance) => {
-                document.querySelector("#unity-loading-bar").style.display = "none";
-                document.querySelector("#unity-fullscreen-button").onclick = () => {
-                  unityInstance.SetFullscreen(1);
-                };
-
-              }).catch((message) => {
-                alert(message);
-              });
-            };
-
-      document.body.appendChild(script);
-
+        var script = document.createElement("script");
+        script.src = loaderUrl;
+        script.onload = function () {
+          createUnityInstance(canvas, config, function (progress) {
+            var p = Math.round(progress * 100);
+            if (fill) fill.style.width = p + "%";
+            if (pct) pct.textContent = p + "%";
+          }).then(function (instance) {
+            unityInstanceRef = instance;
+            if (overlay) overlay.style.display = "none";
+          }).catch(function (message) {
+            unityShowBanner(String(message), "error");
+          });
+        };
+        document.body.appendChild(script);
+      })();
     </script>
   </body>
 </html>
